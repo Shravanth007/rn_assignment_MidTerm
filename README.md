@@ -1,50 +1,69 @@
-# Welcome to your Expo app 👋
+# City Pulse 🏙️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**City Pulse** is a premium, editorial-style local news application built with React Native and Expo. It delivers real-time updates, emergency alerts, and top stories in a visually immersive interface inspired by modern journalism apps.
 
-## Get started
+![City Pulse Premium UI](assets/images/Screenshot.png)
 
-1. Install dependencies
+## 📂 Project Structure
 
-   ```bash
-   npm install
-   ```
+The project follows a scalable, modular architecture based on **Expo Router**, ensuring clear separation of concerns:
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+city-pulse/
+├── app/                  # File-based routing (Screens)
+│   ├── (tabs)/           # Main tab navigation layouts
+│   │   ├── index.tsx     # News Feed (Home)
+│   │   ├── bookmarks.tsx # Saved Articles
+│   │   └── emergency.tsx # Emergency Alerts
+│   ├── article.tsx       # Article Viewer (WebView/Iframe)
+│   └── _layout.tsx       # Root configuration
+├── components/           # Reusable UI components
+│   ├── NewsCard.tsx      # Main article display component
+│   ├── EmergencyCard.tsx # Alert strip component
+│   └── CitySelector.tsx  # Location picker modal
+├── services/             # Business Logic
+│   ├── api.ts            # NewsAPI integration
+│   └── storage.ts        # AsyncStorage persistence
+├── constants/            # Configuration & Static Data
+└── types/                # TypeScript Interfaces
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Key Directories
+*   **`app/`**: Defines the navigation structure. Files in `(tabs)` automatically create the bottom tab bar, while `article.tsx` handles the detailed view.
+*   **`components/`**: Pure UI components that receive data via props. They are styled to be responsive and modular.
+*   **`services/`**: centralized logic modules. `api.ts` handles all network requests (fetching, error handling). `storage.ts` manages the user's bookmarks and city preferences locally.
 
-## Learn more
+## ✨ Key Features
 
-To learn more about developing your project with Expo, look at the following resources:
+- **📍 Localized News Feed**: Select your city to instantly fetch relevant top stories.
+- **🚨 Emergency Alerts**: A dedicated section for critical color-coded local alerts.
+- **🔖 Bookmarks**: Persist important articles to your reading list.
+- **🌐 Cross-Platform**: Runs natively on iOS/Android and falls back to standard web technologies on browsers.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🛠️ Technology Stack
 
-## Join the community
+*   **Framework**: React Native (Expo SDK 54)
+*   **Language**: TypeScript
+*   **Navigation**: Expo Router
+*   **State Management**: React Hooks (`useState`, `useEffect`)
+*   **Data**: NewsAPI.org & AsyncStorage
 
-Join our community of developers creating universal apps.
+## 🚀 Getting Started
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1.  **Clone the repository**
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+3.  **Start the server**:
+    ```bash
+    npx expo start
+    ```
+4.  **Run on device**:
+    *   Press `a` for Android Emulator
+    *   Press `i` for iOS Simulator
+    *   Press `w` for Web Browser
+
+## 📱 Platform Notes
+
+*   **Web Support**: The app implements a platform-specific check to render an `<iframe>` on web builds instead of the native WebView, ensuring stability across all devices.
